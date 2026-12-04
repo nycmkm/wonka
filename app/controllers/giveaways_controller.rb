@@ -53,12 +53,12 @@ class GiveawaysController < ApplicationController
   end
 
   def set_giveaway
-    @giveaway = Giveaway.find(params[:id])
+    @giveaway = Giveaway.find(params.expect(:id))
   end
 
   # Only allow a list of trusted parameters through.
   def giveaway_params
-    params.require(:giveaway).permit(:prize, :event_id, :num_winners, images: []).merge(user_id: current_user.id)
+    params.expect(giveaway: [:prize, :event_id, :num_winners, { images: [] }]).merge(user_id: current_user.id)
   end
 
   def rerolls_params
