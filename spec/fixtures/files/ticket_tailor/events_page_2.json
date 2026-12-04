@@ -1,0 +1,15 @@
+{
+  "data": [
+    {
+      "object": "event",
+      "id": "ev_1001",
+      "name": "Keyboard Meetup February",
+      "status": "published",
+      "start": { "date": "2025-02-12", "formatted": "Wed 12 Feb 2025 6:30 PM", "iso": "2025-02-12T18:30:00-05:00", "time": "18:30", "timezone": "-05:00", "unix": 1739403000 },
+      "end": { "date": "2025-02-12", "formatted": "Wed 12 Feb 2025 9:30 PM", "iso": "2025-02-12T21:30:00-05:00", "time": "21:30", "timezone": "-05:00", "unix": 1739413800 },
+      "timezone": "America/New_York",
+      "event_series_id": "es_596"
+    }
+  ],
+  "links": { "next": null, "previous": "/v1/events?ending_before=ev_1001" }
+}

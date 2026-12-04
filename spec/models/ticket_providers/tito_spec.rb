@@ -48,6 +48,12 @@ RSpec.describe TicketProviders::Tito do
 
       expect { tito.events }.to raise_error(TicketProviders::RequestError, /401/)
     end
+
+    it "raises a RequestError when Tito can't be reached" do
+      stub_request(:get, "#{base_url}/events").to_raise(HTTP::ConnectionError)
+
+      expect { tito.events }.to raise_error(TicketProviders::RequestError, /Could not reach Tito/)
+    end
   end
 
   describe "#checked_in_attendees" do

@@ -1,0 +1,9 @@
+- if providers.one?
+  = link_to "Sync", sync_events_path(provider: providers.first.key), class: "btn btn-secondary"
+- elsif providers.many?
+  .dropdown.d-inline-block
+    %button.btn.btn-secondary.dropdown-toggle{ type: "button", data: { "bs-toggle": "dropdown" }, aria: { expanded: "false" } }
+      Sync
+    %ul.dropdown-menu
+      - providers.each do |provider|
+        %li= link_to "Sync from #{provider.label}", sync_events_path(provider: provider.key), class: "dropdown-item"

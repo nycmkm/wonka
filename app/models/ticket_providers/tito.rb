@@ -92,6 +92,8 @@ module TicketProviders
       end
 
       FastJsonparser.parse(response.body.to_s)
+    rescue HTTP::Error => e
+      raise RequestError, "Could not reach Tito: #{e.message}"
     end
 
     def account_id

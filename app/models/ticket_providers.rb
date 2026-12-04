@@ -7,7 +7,7 @@ module TicketProviders
   class NotConfiguredError < Error; end
 
   def self.all
-    [Tito]
+    [Tito, TicketTailor]
   end
 
   def self.keys
@@ -19,6 +19,8 @@ module TicketProviders
   end
 
   def self.find(key)
+    raise UnknownProviderError, "Choose a ticket provider" if key.blank?
+
     all.find { |provider| provider.key == key.to_s } ||
       raise(UnknownProviderError, "Unknown ticket provider: #{key.inspect}")
   end
