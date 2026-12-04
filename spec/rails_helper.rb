@@ -11,7 +11,7 @@ SimpleCov.start "rails" do
     formatter SimpleCov::Formatter::LcovFormatter
   end
 
-  add_filter ["version.rb", "initializer.rb"]
+  skip ["version.rb", "initializer.rb"]
 end
 
 # This file is copied to spec/ when you run 'rails generate rspec:install'

@@ -1,12 +1,12 @@
 # syntax = docker/dockerfile:experimental
 
-FROM ruby:3.3.4 as base
+FROM ruby:4.0.10 as base
 
 LABEL fly_launch_runtime="rails"
 
 ARG NODE_VERSION=20.7.0
 ARG YARN_VERSION=1.22.19
-ARG BUNDLER_VERSION=2.4.20
+ARG BUNDLER_VERSION=4.1.1
 
 ARG RAILS_ENV=production
 ENV RAILS_ENV=${RAILS_ENV}
