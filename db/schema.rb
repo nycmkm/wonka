@@ -10,9 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2024_10_02_023629) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_120100) do
   # These are extensions that must be enabled in order to support this database
-  enable_extension "plpgsql"
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
@@ -44,7 +44,7 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_02_023629) do
 
   create_table "attendees", force: :cascade do |t|
     t.bigint "event_id", null: false
-    t.bigint "external_id"
+    t.string "external_id"
     t.string "name"
     t.string "email"
     t.datetime "created_at", null: false
@@ -60,7 +60,8 @@ ActiveRecord::Schema[7.2].define(version: 2024_10_02_023629) do
     t.datetime "date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["external_event_id"], name: "index_events_on_external_event_id", unique: true
+    t.string "provider", null: false
+    t.index ["provider", "external_event_id"], name: "index_events_on_provider_and_external_event_id", unique: true
   end
 
   create_table "giveaways", force: :cascade do |t|

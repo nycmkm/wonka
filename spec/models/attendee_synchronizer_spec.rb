@@ -31,9 +31,17 @@ RSpec.describe AttendeeSynchronizer do
   end
 
   it "updates attendees that already exist" do
-    existing = create(:attendee, event:, external_id: 101, name: "Old name")
+    existing = create(:attendee, event:, external_id: "101", name: "Old name")
 
     expect { sync }.to change(event.attendees, :count).by(1)
     expect(existing.reload.name).to eq("Ada Lovelace")
+  end
+
+  it "uses the event's own provider by default" do
+    allow(TicketProviders).to receive(:for).with("tito").and_return(provider)
+
+    described_class.new(event).sync
+
+    expect(provider).to have_received(:checked_in_attendees).with("meetup-jan")
   end
 end

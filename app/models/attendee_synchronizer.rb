@@ -1,5 +1,5 @@
 class AttendeeSynchronizer
-  def initialize(event, provider: TicketProviders.for(TicketProviders::Tito.key))
+  def initialize(event, provider: TicketProviders.for(event.provider))
     @event = event
     @provider = provider
   end
