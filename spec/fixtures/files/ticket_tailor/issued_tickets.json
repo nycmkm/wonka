@@ -1,0 +1,62 @@
+{
+  "data": [
+    {
+      "object": "issued_ticket",
+      "id": "it_50198",
+      "barcode": "al4R5",
+      "checked_in": "true",
+      "created_at": 1587042697,
+      "custom_questions": [
+        { "question": "Favorite switch", "answer": "Holy Panda" },
+        { "question": "Discord name", "answer": "ada#1815" }
+      ],
+      "description": "Free ticket",
+      "email": "ada@example.com",
+      "event_id": "ev_2001",
+      "event_series_id": "es_596",
+      "full_name": "Ada Lovelace",
+      "first_name": "Ada",
+      "last_name": "Lovelace",
+      "status": "valid",
+      "ticket_type_id": "tt_230656",
+      "order_id": "or_737352"
+    },
+    {
+      "object": "issued_ticket",
+      "id": "it_50199",
+      "barcode": "bm5S6",
+      "checked_in": "true",
+      "created_at": 1587042698,
+      "custom_questions": [],
+      "description": "Free ticket",
+      "email": "grace@example.com",
+      "event_id": "ev_2001",
+      "event_series_id": "es_596",
+      "full_name": null,
+      "first_name": "Grace",
+      "last_name": "Hopper",
+      "status": "valid",
+      "ticket_type_id": "tt_230656",
+      "order_id": "or_737353"
+    },
+    {
+      "object": "issued_ticket",
+      "id": "it_50200",
+      "barcode": "cn6T7",
+      "checked_in": "false",
+      "created_at": 1587042699,
+      "custom_questions": [],
+      "description": "Free ticket",
+      "email": "absent@example.com",
+      "event_id": "ev_2001",
+      "event_series_id": "es_596",
+      "full_name": "Not Checked In",
+      "first_name": "Not",
+      "last_name": "Checked In",
+      "status": "valid",
+      "ticket_type_id": "tt_230656",
+      "order_id": "or_737354"
+    }
+  ],
+  "links": { "next": null, "previous": null }
+}

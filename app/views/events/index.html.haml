@@ -1,6 +1,6 @@
 %h1
   Events
-  = link_to "Sync", sync_events_path, class: "btn btn-secondary"
+  = render "sync_button", providers: @sync_providers
 
 .row.mb-5.mt-5
   .table-responsive
@@ -9,6 +9,7 @@
         %tr
           %th Name
           %th Date
+          %th Source
           %th Attendees
           %th Giveaways
           %th Winners
@@ -18,6 +19,8 @@
           %tr
             %td= link_to event.name, event
             %td{ "data-sort" => event.date.to_i }= event.date.strftime("%b %-d, %Y")
+            %td
+              %span.badge.text-bg-light= event.provider_label
             %td= event.attendees.count
             %td= event.giveaways.count
             %td= event.giveaways.sum(:num_winners)
