@@ -1,16 +1,18 @@
 class EventSynchronizer
+  def initialize(provider)
+    @provider = provider
+  end
+
   def sync
-    external_events.each do |ex_event|
-      event = Event.find_or_initialize_by(external_event_id: ex_event[:slug])
-      event.name = ex_event[:title]
-      event.date = Time.zone.parse("#{ex_event[:start_date]} #{ex_event[:start_time]}")
+    provider.events.each do |ex_event|
+      event = Event.find_or_initialize_by(external_event_id: ex_event.id)
+      event.name = ex_event.name
+      event.date = ex_event.starts_at
       event.save!
     end
   end
 
   private
 
-  def external_events
-    Tito.new.events
-  end
+  attr_reader :provider
 end

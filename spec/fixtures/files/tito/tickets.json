@@ -1,0 +1,35 @@
+{
+  "tickets": [
+    {
+      "id": 101,
+      "name": "Ada Lovelace",
+      "email": "ada@example.com",
+      "questions": [
+        { "id": 1, "title": "Favorite switch" },
+        { "id": 2, "title": "Discord name" }
+      ],
+      "answers": [
+        { "question_id": 1, "response": "Holy Panda" },
+        { "question_id": 2, "response": "ada#1815" }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Grace Hopper",
+      "email": "grace@example.com",
+      "questions": [
+        { "id": 1, "title": "Favorite switch" },
+        { "id": 2, "title": "Discord name" }
+      ],
+      "answers": []
+    },
+    {
+      "id": 103,
+      "name": "Not Checked In",
+      "email": "nope@example.com",
+      "questions": [],
+      "answers": []
+    }
+  ],
+  "meta": { "next_page": null }
+}

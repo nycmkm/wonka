@@ -12,7 +12,7 @@ class EventsController < ApplicationController
   end
 
   def sync
-    EventSynchronizer.new.sync
+    EventSynchronizer.new(TicketProviders.for(TicketProviders::Tito.key)).sync
 
     redirect_back_or_to(root_path, notice: "Synchronized Events")
   end
