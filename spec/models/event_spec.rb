@@ -6,18 +6,35 @@ RSpec.describe Event do
       {
         name: "Pluto Keyboard Meetup 2056",
         date: Time.parse("January 1, 2056 3:00pm"),
-        external_event_id: rand(100_000),
+        external_event_id: "ev_#{rand(100_000)}",
+        provider: "tito",
       }
     end
 
-    it "validates uniqueness of external_event_id" do
-      attributes = valid_attributes.merge(external_event_id: 2)
+    it "validates uniqueness of external_event_id within a provider" do
+      attributes = valid_attributes.merge(external_event_id: "ev_2")
 
       Event.create!(attributes)
 
       event = Event.new(attributes)
       expect(event).not_to be_valid
       expect(event.errors[:external_event_id]).to include("has already been taken")
+    end
+
+    it "scopes external_event_id uniqueness to the provider" do
+      expect(build(:event)).to validate_uniqueness_of(:external_event_id).scoped_to(:provider)
+    end
+
+    it "validates presence of provider" do
+      event = Event.new(valid_attributes.except(:provider))
+      expect(event).not_to be_valid
+      expect(event.errors).to include(:provider)
+    end
+
+    it "validates provider is a known ticket provider" do
+      event = Event.new(valid_attributes.merge(provider: "eventbrite"))
+      expect(event).not_to be_valid
+      expect(event.errors).to include(:provider)
     end
 
     it "validates presence of name" do
@@ -36,6 +53,12 @@ RSpec.describe Event do
       event = Event.new(valid_attributes.except(:external_event_id))
       expect(event).not_to be_valid
       expect(event.errors).to include(:external_event_id)
+    end
+  end
+
+  describe "#provider_label" do
+    it "returns the provider's display name" do
+      expect(build(:event, provider: "tito").provider_label).to eq("Tito")
     end
   end
 
